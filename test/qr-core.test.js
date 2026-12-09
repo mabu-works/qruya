@@ -50,7 +50,7 @@ test("constants match the production spec", () => {
   assert.equal(Core.EMPTY_ERROR, "テキストを入力してください。");
   assert.equal(
     Core.TOO_LONG_ERROR,
-    "入力が長すぎてQRコードに収まりません。文字を減らすか、誤り訂正レベルを下げてください。"
+    "入力が長すぎてQRコードに収まりません。文字を減らすか、誤り訂正レベルを下げてください。",
   );
 });
 
@@ -99,11 +99,11 @@ test("computeLayout floors the cell size and centers the drawing", () => {
 test("statusText formats the completion message", () => {
   assert.equal(
     Core.statusText(512, 25, "M"),
-    "生成しました（512 × 512 px、モジュール数 25、誤り訂正レベル M）。"
+    "生成しました（512 × 512 px、モジュール数 25、誤り訂正レベル M）。",
   );
   assert.equal(
     Core.statusText(2048, 29, "H"),
-    "生成しました（2048 × 2048 px、モジュール数 29、誤り訂正レベル H）。"
+    "生成しました（2048 × 2048 px、モジュール数 29、誤り訂正レベル H）。",
   );
 });
 
@@ -218,7 +218,7 @@ test("index.html loads the library, the core module and the app in order", () =>
 
 test("manifest keeps the production values", () => {
   const manifest = JSON.parse(
-    fs.readFileSync(path.join(__dirname, "..", "manifest.webmanifest"), "utf8")
+    fs.readFileSync(path.join(__dirname, "..", "manifest.webmanifest"), "utf8"),
   );
   assert.equal(manifest.name, "きゅるや｜QRコードメーカー");
   assert.equal(manifest.short_name, "きゅるや");
@@ -226,6 +226,6 @@ test("manifest keeps the production values", () => {
   assert.equal(manifest.start_url, "./index.html");
   assert.deepEqual(
     manifest.icons.map((i) => i.src),
-    ["icons/icon-192.png", "icons/icon-512.png"]
+    ["icons/icon-192.png", "icons/icon-512.png"],
   );
 });

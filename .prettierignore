@@ -1,0 +1,4 @@
+lib/
+windows/
+.vercel/
+node_modules/

@@ -51,7 +51,7 @@ function drawQr(matrix, size, fg, bg) {
           layout.offset + (col + Core.QUIET_ZONE) * layout.cell,
           layout.offset + (row + Core.QUIET_ZONE) * layout.cell,
           layout.cell,
-          layout.cell
+          layout.cell,
         );
       }
     }
@@ -167,7 +167,11 @@ downloadBtn.addEventListener("click", () => {
   }
   var current = root.getAttribute("data-theme");
   if (current !== "light" && current !== "dark") {
-    try { current = localStorage.getItem(Core.THEME_KEY); } catch (e) { current = null; }
+    try {
+      current = localStorage.getItem(Core.THEME_KEY);
+    } catch (e) {
+      current = null;
+    }
   }
   apply(current === "light" ? "light" : "dark");
   var btn = document.getElementById("themeToggle");
@@ -175,7 +179,11 @@ downloadBtn.addEventListener("click", () => {
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       apply(next);
-      try { localStorage.setItem(Core.THEME_KEY, next); } catch (e) { /* 保存できなくても切り替え自体は有効 */ }
+      try {
+        localStorage.setItem(Core.THEME_KEY, next);
+      } catch (e) {
+        /* 保存できなくても切り替え自体は有効 */
+      }
     });
   }
 })();

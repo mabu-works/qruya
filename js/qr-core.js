@@ -64,8 +64,15 @@ const QruyaCore = (() => {
   // 💬 生成完了メッセージ（従来の文言どおり）
   function statusText(size, moduleCount, ecl) {
     return (
-      "生成しました（" + size + " × " + size + " px、モジュール数 " + moduleCount +
-      "、誤り訂正レベル " + ecl + "）。"
+      "生成しました（" +
+      size +
+      " × " +
+      size +
+      " px、モジュール数 " +
+      moduleCount +
+      "、誤り訂正レベル " +
+      ecl +
+      "）。"
     );
   }
 
@@ -74,11 +81,7 @@ const QruyaCore = (() => {
   // ==========================================
   // 🔤 日本語などを正しく符号化するため、ライブラリの UTF-8 変換へ切り替える。
   function useUtf8(qrcodeLib) {
-    if (
-      qrcodeLib &&
-      qrcodeLib.stringToBytesFuncs &&
-      qrcodeLib.stringToBytesFuncs["UTF-8"]
-    ) {
+    if (qrcodeLib && qrcodeLib.stringToBytesFuncs && qrcodeLib.stringToBytesFuncs["UTF-8"]) {
       qrcodeLib.stringToBytes = qrcodeLib.stringToBytesFuncs["UTF-8"];
       return true;
     }

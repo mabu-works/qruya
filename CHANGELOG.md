@@ -11,6 +11,9 @@
 - 主ボタン（QRコードを作る）のグラデーションを濃色化し、白文字とのコントラスト 4.5:1 以上を確保。その他の文字色も両テーマで 4.5:1 以上を確認。
 - Service Worker のキャッシュ名を qruya-v2 に更新。テストの期待値も合わせて更新。
 
+- コード整形の基準として `.editorconfig` と `.prettierrc.json`（インデント2・二重引用符・セミコロン・LF・末尾改行）を追加し、Web コード一式（HTML/CSS/JS/JSON）に Prettier を適用した（`lib/` の同梱ライブラリと `windows/` は対象外）。整形は見た目のみで、ロジック・文言は不変。
+- ディレクトリ構造は sabasute と同じ型（ルートに index.html / style.css / app.js / sw.js / manifest.webmanifest、純粋ロジックは js/、アイコンは icons/、テストは test(s)/、Windows 版は windows/）で両サイトとも既に統一済みのため、資産の移設は行わなかった。公開URLと Service Worker のキャッシュ参照を変えないための判断。
+
 ### 維持
 
 - QR 生成方式・設定項目と既定値・描画方式・ダウンロードファイル名 `qruya-qr.png`・エラーメッセージ・テーマ保存キー `qruya-theme`・PWA 要素（manifest、sw.js、icons）はすべて従来どおり。
