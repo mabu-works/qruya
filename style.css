@@ -1,11 +1,11 @@
 /* ==========================================================
-   きゅるや スタイル v2.0.0
-   層構成: 1. デザイントークン / 2. ベース / 3. レイアウト /
-           4. コンポーネント / 5. 状態・モーション / 6. 印刷
+   🎨 きゅるや スタイル v2.0.0
+   層構成: デザイントークン / ベース / レイアウト /
+           コンポーネント / 状態・モーション / 印刷
    ダークを既定とし、data-theme="light" でライトテーマに切り替わる。
    ========================================================== */
 
-/* ---------- 1. デザイントークン ---------- */
+/* ---------- 🎨 デザイントークン ---------- */
 :root {
   --bg: #0a0f1c;
   --panel: #111a2c;
@@ -40,7 +40,7 @@
   color-scheme: light;
 }
 
-/* ---------- 2. ベース ---------- */
+/* ---------- 🧱 ベース ---------- */
 * {
   box-sizing: border-box;
 }
@@ -104,7 +104,7 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- 3. レイアウト ---------- */
+/* ---------- 📐 レイアウト ---------- */
 .wrap {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -119,8 +119,8 @@ main {
   gap: 16px;
 }
 
-/* ---------- 4. コンポーネント ---------- */
-/* トップバー */
+/* ---------- 🧩 コンポーネント ---------- */
+/* 🧭 トップバー */
 .topbar {
   position: sticky;
   top: 0;
@@ -186,7 +186,7 @@ main {
   display: none;
 }
 
-/* ヘッダー */
+/* 📑 ヘッダー */
 .site-header {
   text-align: center;
   padding: 30px 1rem 10px;
@@ -219,7 +219,7 @@ main {
   font-size: 0.95rem;
 }
 
-/* カード */
+/* 🃏 カード */
 .card {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--border);
@@ -250,7 +250,7 @@ main {
   margin-bottom: 0;
 }
 
-/* 入力部品 */
+/* ⌨️ 入力部品 */
 textarea,
 select {
   width: 100%;
@@ -266,7 +266,7 @@ textarea {
   resize: vertical;
 }
 
-/* 設定グリッド */
+/* ⚙️ 設定グリッド */
 .settings {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -293,7 +293,7 @@ textarea {
   cursor: pointer;
 }
 
-/* プレビュー */
+/* 👀 プレビュー */
 .preview-wrap {
   text-align: center;
 }
@@ -315,7 +315,7 @@ textarea {
   background: var(--panel-2);
 }
 
-/* ボタン */
+/* 🔘 ボタン */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -357,7 +357,7 @@ textarea {
   padding: 0.75rem 1rem;
 }
 
-/* メッセージ */
+/* 💬 メッセージ */
 .note {
   color: var(--muted);
   font-size: 0.88rem;
@@ -376,7 +376,7 @@ textarea {
   margin: 0;
 }
 
-/* フッター（ブランド＋説明＋ナビ） */
+/* 📑 フッター（ブランド＋説明＋ナビ） */
 .site-footer {
   color: var(--muted);
   font-size: 0.85rem;
@@ -408,7 +408,7 @@ textarea {
   color: var(--text);
 }
 
-/* ---------- 5. 状態・モーション ---------- */
+/* ---------- 📊 状態・モーション ---------- */
 @media (prefers-reduced-motion: reduce) {
   .btn {
     transition: none;

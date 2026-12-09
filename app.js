@@ -182,7 +182,7 @@ downloadBtn.addEventListener("click", () => {
       try {
         localStorage.setItem(Core.THEME_KEY, next);
       } catch (e) {
-        /* 保存できなくても切り替え自体は有効 */
+        /* 💾 保存できなくても切り替え自体は有効 */
       }
     });
   }
