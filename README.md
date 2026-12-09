@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.0.0 |
+| バージョン | 2.0.0 |
 | 状態 | 公開中 |
 | 公開先 | [qruya.vercel.app](https://qruya.vercel.app) |
 | 実装 | HTML / CSS / JavaScript ＋ 同梱の qrcode-generator ＋ Windows 版（.NET 8 / WinForms） |

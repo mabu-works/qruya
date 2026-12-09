@@ -20,27 +20,35 @@ try {
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- 🧭 トップバー -->
-<nav class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#top">きゅるや</a>
-    <span class="topbar-links">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
-    </span>
-  </div>
-</nav>
+<a class="skip-link" href="#main">本文へスキップ</a>
 
-<!-- 🏠 ヘッダー -->
-<header class="site-header" id="top">
-  <p class="eyebrow">QR CODE MAKER</p>
-  <h1>きゅるや</h1>
-  <p class="tagline">QRコードメーカー</p>
+<header class="site-top">
+  <nav class="topbar" aria-label="サイト内ナビゲーション">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">きゅるや</a>
+      <span class="topbar-links">
+        <a href="#input-sec">入力</a>
+        <a href="#settings-sec">設定</a>
+        <a href="#preview-sec">プレビュー</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-15 1.2 2.6h-2.4L12 2Zm0 20-1.2-2.6h2.4L12 22ZM2 12l2.6-1.2v2.4L2 12Zm20 0-2.6 1.2V10.8L22 12ZM4.9 4.9l2.3 1-1.3 1.3-1-2.3Zm14.2 14.2-2.3-1 1.3-1.3 1 2.3Zm0-14.2-1 2.3-1.3-1.3 2.3-1ZM4.9 19.1l1-2.3 1.3 1.3-2.3 1Z"/></svg>
+        </button>
+      </span>
+    </div>
+  </nav>
+
+  <div class="site-header" id="top">
+    <p class="eyebrow">QR CODE MAKER</p>
+    <h1>きゅるや</h1>
+    <p class="tagline">QRコードメーカー</p>
+  </div>
 </header>
 
-<!-- 📄 メイン -->
-<main>
-  <section class="card">
-    <h2>テキスト・URL</h2>
+<main id="main">
+  <section class="card" id="input-sec" aria-labelledby="input-heading">
+    <h2 id="input-heading">テキスト・URL</h2>
+    <label class="sr-only" for="inputText">QRコードにしたいテキストやURL</label>
     <textarea id="inputText" rows="4" placeholder="QRコードにしたいテキストやURLを入力してください&#10;例：https://example.com/"></textarea>
     <div class="actions">
       <button id="urlPresetBtn" class="btn btn-sub" type="button">URLの例を入れる</button>
@@ -50,8 +58,8 @@ try {
     <p class="note">日本語などの文字もUTF-8で符号化します。入力内容はブラウザ内でのみ処理され、外部に送信されません。</p>
   </section>
 
-  <section class="card">
-    <h2>設定</h2>
+  <section class="card" id="settings-sec" aria-labelledby="settings-heading">
+    <h2 id="settings-heading">設定</h2>
     <div class="settings">
       <div class="field">
         <label for="sizeSelect">出力サイズ（PNG）</label>
@@ -83,8 +91,8 @@ try {
     <p class="note">誤り訂正レベルを上げるほど汚れや欠けに強くなりますが、同じ文字数でも模様が細かくなり、収まる文字数は減ります。読み取りやすくするには、前景色と背景色のコントラストを十分に取ってください。</p>
   </section>
 
-  <section class="card preview-card">
-    <h2>プレビュー</h2>
+  <section class="card preview-card" id="preview-sec" aria-labelledby="preview-heading">
+    <h2 id="preview-heading">プレビュー</h2>
     <div class="preview-wrap">
       <canvas id="qrCanvas" width="512" height="512" aria-label="QRコードのプレビュー"></canvas>
       <p id="emptyMsg" class="empty-msg">テキストを入力すると、ここにQRコードが表示されます</p>
@@ -98,10 +106,18 @@ try {
   </section>
 </main>
 
-<!-- 📎 フッター -->
 <footer class="site-footer">
-  <p>きゅるや — 入力内容はブラウザ内でのみ処理されます</p>
-  <p>QRコードは株式会社デンソーウェーブの登録商標です</p>
+  <div class="wrap">
+    <p class="footer-brand">きゅるや</p>
+    <p>入力内容はブラウザ内でのみ処理されます</p>
+    <nav class="footer-nav" aria-label="フッターナビゲーション">
+      <a href="#input-sec">入力</a>
+      <a href="#settings-sec">設定</a>
+      <a href="#preview-sec">プレビュー</a>
+      <a href="#top">トップへ戻る</a>
+    </nav>
+    <p>QRコードは株式会社デンソーウェーブの登録商標です</p>
+  </div>
 </footer>
 
 <script src="lib/qrcode.js"></script>

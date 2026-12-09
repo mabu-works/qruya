@@ -202,7 +202,7 @@ test("service worker precaches the shell including the core module and the QR li
   ]) {
     assert.ok(sw.includes(`"${asset}"`), `sw.js must precache ${asset}`);
   }
-  assert.ok(sw.includes('CACHE_NAME = "qruya-v1"'));
+  assert.ok(sw.includes('CACHE_NAME = "qruya-v2"'));
 });
 
 test("index.html loads the library, the core module and the app in order", () => {

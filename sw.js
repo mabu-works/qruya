@@ -4,7 +4,7 @@
 // オフラインでも動くようにする。
 // ==========================================
 
-const CACHE_NAME = "qruya-v1";
+const CACHE_NAME = "qruya-v2";
 const CORE = [
   "./",
   "./index.html",
